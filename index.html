@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qraft</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Qraft</h1>
+        <button id="themeButton">Dark Mode</button>
+    </header>
+    <main>
+        <section class="generator">
+            <div class="input-section">
+                <h2>Create QR Code</h2>
+                <label>QR Type</label>
+                <select id="qrType">
+                    <option value="website">Website</option>
+                    <option value="text">Plain Text</option>
+                    <option value="wifi">Wi-Fi</option>
+                    <option value="contact">Contact</option>
+                    <option value="email">Email</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="phone">Phone</option>
+                    <option value="location">Location</option>
+                </select>
+                <div id="websiteInput" class="input-group">
+                    <label>Website URL</label>
+                    <input
+                        type="text"
+                        id="website"
+                        placeholder="https://example.com">
+                </div>
+                <div id="textInput" class="input-group hidden">
+                    <label>Your Text</label>
+                    <textarea
+                        id="plainText"
+                        placeholder="Enter your text here"
+                    ></textarea>
+                </div>
+                <div id="wifiInput" class="input-group hidden">
+                    <label>Wi-Fi Name</label>
+                    <input
+                        type="text"
+                        id="wifiName"
+                        placeholder="Network name">
+                    <label>Wi-Fi Password</label>
+                    <input
+                        type="text"
+                        id="wifiPassword"
+                        placeholder="Password">
+                    <label>Security</label>
+                    <select id="wifiSecurity">
+                        <option value="WPA">WPA / WPA2</option>
+                        <option value="WEP">WEP</option>
+                        <option value="nopass">No Password</option>
+
+                    </select>
+                </div>
+                <div id="contactInput" class="input-group hidden">
+                    <label>Name</label>
+                    <input
+                        type="text"
+                        id="contactName"
+                        placeholder="Full name">
+                    <label>Phone Number</label>
+                    <input
+                        type="text"
+                        id="contactPhone"
+                        placeholder="+919876543210">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        id="contactEmail"
+                        placeholder="Email address">
+                </div>
+                <div id="emailInput" class="input-group hidden">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="hello@example.com">
+                </div>
+                <div id="whatsappInput" class="input-group hidden">
+                    <label>WhatsApp Number</label>
+                    <input
+                        type="text"
+                        id="whatsapp"
+                        placeholder="919876543210">
+                </div>
+                <div id="phoneInput" class="input-group hidden">
+                    <label>Phone Number</label>
+                    <input
+                        type="text"
+                        id="phone"
+                        placeholder="+919876543210">
+                </div>
+                <div id="locationInput" class="input-group hidden">
+                    <label>Google Maps Link</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Paste Google Maps link">
+                </div>
+                <h3>Customize Colors</h3>
+                <div class="color-inputs">
+                    <div>
+                        <label>QR Color</label>
+                        <input
+                            type="color"
+                            id="qrColor"
+                            value="#000000">
+                    </div>
+                    <div>
+                        <label>Background</label>
+                        <input
+                            type="color"
+                            id="bgColor"
+                            value="#ffffff">
+                    </div>
+                </div>
+                <div class="presets">
+                    <button class="preset"
+                        data-qr="#000000"
+                        data-bg="#ffffff">
+                        Classic
+                    </button>
+                    <button class="preset"
+                        data-qr="#142b4a"
+                        data-bg="#55d6e8">
+                        Ocean
+                    </button>
+                    <button class="preset"
+                        data-qr="#ff6b35"
+                        data-bg="#ffd1dc">
+                        Sunset
+                    </button>
+                    <button class="preset"
+                        data-qr="#14532d"
+                        data-bg="#a7f3d0">
+                        Forest
+                    </button>
+                    <button class="preset"
+                        data-qr="#6d28d9"
+                        data-bg="#ddd6fe">
+                        Royal
+                    </button>
+                    <button class="preset"
+                        data-qr="#be123c"
+                        data-bg="#ffe4e6">
+                        Rose
+                    </button>
+                </div>
+                <button id="generateButton" class="main-button">
+                    Generate QR Code
+                </button>
+            </div>
+            <div class="preview-section">
+                <h2>QR Preview</h2>
+                <div id="qrPreview">
+                    <p>Your QR code will appear here</p>
+                </div>
+                <div class="buttons">
+                    <button id="downloadButton">
+                        Download PNG
+                    </button>
+                    <button id="copyButton">
+                        Copy QR
+                    </button>
+                </div>
+            </div>
+        </section>
+        <section class="history-section">
+            <div class="history-heading">
+                <h2>QR History</h2>
+                <button id="clearHistory">
+                    Clear History
+                </button>
+            </div>
+            <div id="historyList">
+                <p class="empty-history">
+                    No QR codes created yet.
+                </p>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
